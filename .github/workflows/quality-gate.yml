@@ -61,7 +61,7 @@ jobs:
         # fails on any known vulnerability; the helpdesk itself is installed in editable mode
         # and is skipped (it is the system under test, not a dependency)
         run: pip-audit --skip-editable
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
@@ -84,7 +84,7 @@ jobs:
         run: MUTMUT_WORKDIR="$RUNNER_TEMP/mutwork" bash tests/team/mutation/run_mutmut.sh 90
       - name: Custom operators gate (BSO + GDO, every mutant killed)
         run: python tests/team/mutation/custom_operators.py --min-score 100
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: mutation
@@ -164,7 +164,7 @@ jobs:
         env:
           E2E_REQUIRED: "1"
         run: pytest tests/team/e2e -m e2e -p no:cacheprovider
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-evidence
